@@ -4,11 +4,14 @@ import pandas as pd
 
 # Update password to match your pgAdmin 4 / PostgreSQL setup
 DB_CONFIG = {
-    "dbname": "ecommerce_db",
-    "user": "postgres",
-    "password": "iampostgresql@1234",
-    "host": "localhost",
-    "port": "5432"
+  DB_CONFIG = {
+    "dbname": st.secrets["DB_NAME"],
+    "user": st.secrets["DB_USER"],
+    "password": st.secrets["DB_PASSWORD"],
+    "host": st.secrets["DB_HOST"],
+    "port": st.secrets["DB_PORT"],
+}
+
 }
 
 def get_conn():
