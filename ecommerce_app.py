@@ -2,16 +2,13 @@ import streamlit as st
 import psycopg2
 import pandas as pd
 
-# Update password to match your pgAdmin 4 / PostgreSQL setup
+# Database configuration pulled securely from Streamlit Cloud Secrets
 DB_CONFIG = {
-  DB_CONFIG = {
     "dbname": st.secrets["DB_NAME"],
     "user": st.secrets["DB_USER"],
     "password": st.secrets["DB_PASSWORD"],
     "host": st.secrets["DB_HOST"],
     "port": st.secrets["DB_PORT"],
-}
-
 }
 
 def get_conn():
@@ -40,12 +37,12 @@ page = st.sidebar.radio(
 )
 
 st.sidebar.divider()
-st.sidebar.caption("Connected to PostgreSQL: `ecommerce_db`")
+st.sidebar.caption("Connected to PostgreSQL (Supabase)")
 
 # --- PAGE 1: DASHBOARD ---
 if page == "📊 Dashboard":
     st.title("🛍️ E-Commerce Brand Dashboard")
-    st.write("Live overview synced directly with PostgreSQL (`ecommerce_db`).")
+    st.write("Live overview synced directly with PostgreSQL.")
 
     try:
         conn = get_conn()
